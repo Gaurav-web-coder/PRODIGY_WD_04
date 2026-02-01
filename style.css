@@ -1,0 +1,215 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.cell {
+    background: #fff;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    font-size: 3em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.cell:hover {
+    transform: scale(1.1);
+    background: #f0f0f0;
+}
+
+.cell.x {
+    color: #1e90ff; /* Blue */
+    font-weight: bold;
+    animation: pop 0.3s ease;
+}
+
+.cell.o {
+    color: #ff4c4c; /* Red */
+    font-weight: bold;
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+#message {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+#reset {
+    padding: 10px 25px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    background: #1e90ff;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#reset:hover {
+    background: #0f5cbf;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    #board {
+        grid-template-columns: repeat(3, 70px);
+        grid-template-rows: repeat(3, 70px);
+        gap: 8px;
+    }
+
+    .cell {
+        font-size: 2em;
+    }
+}
+.hidden {
+    display: none;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.modal h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+.modal button {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    background: #ff4c4c;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.modal button:hover {
+    background: #bf0f0f;
+}
+#player-choice p {
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    color: #333;
+}
+
+#player-choice button {
+    padding: 15px 25px;
+    margin: 0 10px;
+    font-size: 2em;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: #fff;
+    width: 80px;
+    height: 80px;
+}
+
+/* X Button (blue) */
+#choose-x {
+    background: #1e90ff;
+    box-shadow: 0 5px #0f5cbf;
+}
+
+/* O Button (red) */
+#choose-o {
+    background: #ff4c4c;
+    box-shadow: 0 5px #bf0000;
+}
+
+/* Hover effect */
+#player-choice button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px rgba(0,0,0,0.2);
+}
+
+/* Active effect (when clicked) */
+#player-choice button:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px rgba(0,0,0,0.2);
+}
+#mode-choice p {
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    color: #333;
+}
+
+#mode-choice button {
+    padding: 12px 20px;
+    margin: 0 10px;
+    font-size: 1em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #4caf50;
+    color: #fff;
+    transition: transform 0.2s, background 0.2s;
+}
+
+#mode-choice button:hover {
+    transform: translateY(-3px);
+    background: #45a049;
+}
+
+#mode-choice button:active {
+    transform: translateY(1px);
+    background: #3e8e41;
+}
